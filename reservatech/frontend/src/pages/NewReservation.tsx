@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { DateList } from "../components/DateList";
 import { api, getErrorMessage } from "../services/api";
 import { Resource, SeriesCreationResult } from "../types";
@@ -7,11 +7,14 @@ import { countWeeklyDates, describeWeekday, formatDateCount, maxSeriesEndDate } 
 
 export function NewReservation() {
   const navigate = useNavigate();
+  // O calendário abre esta tela com ?resource=&date=&start=&end= para já
+  // vir preenchida com o dia/horário que a pessoa clicou.
+  const [searchParams] = useSearchParams();
   const [resources, setResources] = useState<Resource[]>([]);
-  const [resourceId, setResourceId] = useState("");
-  const [date, setDate] = useState("");
-  const [startTime, setStartTime] = useState("");
-  const [endTime, setEndTime] = useState("");
+  const [resourceId, setResourceId] = useState(searchParams.get("resource") ?? "");
+  const [date, setDate] = useState(searchParams.get("date") ?? "");
+  const [startTime, setStartTime] = useState(searchParams.get("start") ?? "");
+  const [endTime, setEndTime] = useState(searchParams.get("end") ?? "");
   const [repeat, setRepeat] = useState(false);
   const [endDate, setEndDate] = useState("");
   const [seriesResult, setSeriesResult] = useState<SeriesCreationResult | null>(null);
@@ -22,7 +25,10 @@ export function NewReservation() {
   useEffect(() => {
     api.get("/resources").then((res) => {
       // Só recursos ativos aparecem como opção para solicitar reserva.
-      setResources(res.data.filter((r: Resource) => r.status === "ativo"));
+      const activeResources: Resource[] = res.data.filter((r: Resource) => r.status === "ativo");
+      setResources(activeResources);
+      // Se o recurso vindo do calendário não está ativo, limpa a seleção.
+      setResourceId((current) => (activeResources.some((r) => String(r.id) === current) ? current : ""));
     });
   }, []);
 

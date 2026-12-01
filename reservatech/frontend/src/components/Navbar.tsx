@@ -21,6 +21,7 @@ export function Navbar() {
           <>
             <NavLink to="/" end>Dashboard</NavLink>
             <NavLink to="/recursos">Recursos</NavLink>
+            <NavLink to="/calendario">Calendário</NavLink>
             <NavLink to="/minhas-reservas">Minhas reservas</NavLink>
           </>
         )}
@@ -29,6 +30,7 @@ export function Navbar() {
           <>
             <NavLink to="/admin" end>Dashboard</NavLink>
             <NavLink to="/admin/recursos">Recursos</NavLink>
+            <NavLink to="/calendario">Calendário</NavLink>
             <NavLink to="/admin/solicitacoes">Solicitações</NavLink>
             <NavLink to="/admin/manutencao">Manutenção</NavLink>
             <NavLink to="/admin/retiradas">Retiradas</NavLink>

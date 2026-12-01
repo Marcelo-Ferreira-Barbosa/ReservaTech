@@ -75,3 +75,29 @@ export interface AuthTokenPayload {
   id: number;
   role: UserRole;
 }
+
+// ---- Calendário visual ----
+// Reserva como o calendário a devolve. user_name só vem para o admin ou
+// para o dono da reserva; para os demais usuários o horário aparece como
+// ocupado, sem revelar quem reservou.
+export interface CalendarReservation {
+  id: number;
+  resource_id: number;
+  resource_name: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  status: "aprovada" | "pendente";
+  is_mine: boolean;
+  user_name: string | null;
+}
+
+export interface CalendarBlock {
+  id: number;
+  resource_id: number;
+  resource_name: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  reason: string;
+}

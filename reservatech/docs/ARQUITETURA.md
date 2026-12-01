@@ -96,6 +96,25 @@ focado: a rota só decide o caminho, o controller decide o que fazer.
 4. Se tudo estiver certo, a reserva é criada com status `pendente`.
 5. Um administrador depois aprova ou recusa essa reserva.
 
+## Como funciona o calendário visual
+
+1. A página `frontend/src/pages/Calendar.tsx` guarda a visão (semana ou
+   mês), uma data de referência e o recurso filtrado.
+2. A cada mudança, ela calcula o primeiro e o último dia que a tela
+   mostra (`getRange`, em `frontend/src/utils/calendar.ts`) e chama
+   `GET /api/calendar?start=&end=&resource_id=`.
+3. `calendarController.ts` devolve, num único JSON, as reservas e os
+   bloqueios de manutenção do intervalo. Quem pode ver o quê:
+   - reservas **aprovadas**: todos veem, mas só o admin e o dono veem o
+     nome de quem reservou (para os demais o horário aparece só como
+     ocupado);
+   - reservas **pendentes**: o admin vê todas, o usuário comum só as suas;
+   - recusadas, canceladas e em espera não aparecem (não ocupam o recurso).
+4. `CalendarWeekView` e `CalendarMonthView` só desenham os eventos. Ao
+   clicar em um evento abre-se o `CalendarEventModal`; ao clicar num
+   horário livre (semana) ou no "+" de um dia (mês), o usuário comum vai
+   para `/nova-reserva` com recurso, data e horário já preenchidos.
+
 ## Como ocorre a validação de conflito
 
 A regra está isolada em `backend/src/utils/time.ts`, na função
