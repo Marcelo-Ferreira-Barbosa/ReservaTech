@@ -73,3 +73,31 @@ export interface EquipmentLoan {
   checked_out_at: string | null;
   returned_at: string | null;
 }
+
+// ---- Calendário visual (resposta de GET /api/calendar) ----
+export interface CalendarReservation {
+  id: number;
+  resource_id: number;
+  resource_name: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  status: "aprovada" | "pendente";
+  is_mine: boolean;
+  user_name: string | null; // null quando o usuário comum olha reserva de outra pessoa
+}
+
+export interface CalendarBlock {
+  id: number;
+  resource_id: number;
+  resource_name: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  reason: string;
+}
+
+export interface CalendarData {
+  reservations: CalendarReservation[];
+  blocks: CalendarBlock[];
+}

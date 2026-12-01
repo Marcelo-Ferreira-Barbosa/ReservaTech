@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import authRoutes from "./routes/authRoutes";
+import calendarRoutes from "./routes/calendarRoutes";
 import loanRoutes from "./routes/loanRoutes";
 import maintenanceRoutes from "./routes/maintenanceRoutes";
 import reservationRoutes from "./routes/reservationRoutes";
@@ -21,6 +22,7 @@ app.use("/api/resources", resourceRoutes);
 app.use("/api/reservations", reservationRoutes);
 app.use("/api/maintenance", maintenanceRoutes);
 app.use("/api/loans", loanRoutes);
+app.use("/api/calendar", calendarRoutes);
 
 // Handler simples de erros não tratados, para não derrubar o servidor
 // e sempre responder algo em JSON.

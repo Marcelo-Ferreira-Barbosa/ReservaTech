@@ -110,8 +110,11 @@ npm run seed
 ```
 
 Você verá mensagens confirmando a criação dos usuários e recursos de
-teste. É seguro rodar esse comando mais de uma vez — ele não duplica
-dados que já existem.
+teste. O seed também cria algumas reservas e dois bloqueios de manutenção
+de exemplo, em datas relativas a **hoje**, para o Calendário já ter o que
+mostrar (só quando ainda não existe nenhuma reserva nem bloqueio). É
+seguro rodar esse comando mais de uma vez — ele não duplica dados que já
+existem.
 
 ## 8. Como executar o backend
 
@@ -226,6 +229,8 @@ reservatech/
 - Aprovação, recusa (com motivo) e cancelamento de reservas
 - Cadastro, edição e ativação/desativação de recursos (admin)
 - Bloqueio de recursos para manutenção (admin)
+- Calendário visual (semana e mês) com reservas aprovadas, pendentes e
+  bloqueios de manutenção, com filtro por recurso
 - Dashboards simples para usuário e administrador
 
 ## 14. Como frontend e backend se comunicam

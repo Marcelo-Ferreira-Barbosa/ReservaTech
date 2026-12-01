@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { PrivateRoute } from "./components/PrivateRoute";
 import { useAuth } from "./context/AuthContext";
+import { Calendar } from "./pages/Calendar";
 import { Dashboard } from "./pages/Dashboard";
 import { Login } from "./pages/Login";
 import { EquipmentLoans } from "./pages/admin/EquipmentLoans";
@@ -38,6 +39,9 @@ export default function App() {
               )
             }
           />
+
+          {/* Calendário: qualquer usuário autenticado (usuário comum e admin) */}
+          <Route path="/calendario" element={<PrivateRoute><Calendar /></PrivateRoute>} />
 
           {/* Rotas do usuário comum */}
           <Route path="/recursos" element={<PrivateRoute requiredRole="user"><Resources /></PrivateRoute>} />
