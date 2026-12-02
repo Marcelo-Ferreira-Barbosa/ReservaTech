@@ -232,6 +232,9 @@ reservatech/
 - Calendário visual (semana e mês) com reservas aprovadas, pendentes e
   bloqueios de manutenção, com filtro por recurso
 - Dashboards simples para usuário e administrador
+- Tema claro/escuro (segue o sistema operacional por padrão, com opção
+  manual salva no navegador) e melhorias de acessibilidade (indicador
+  de foco por teclado, suporte a `prefers-reduced-motion`)
 
 ## 14. Como frontend e backend se comunicam
 

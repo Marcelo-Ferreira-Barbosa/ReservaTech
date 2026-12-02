@@ -3,7 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>ReservaTech</title>
+    <script>
+      // Define o tema (claro/escuro) ANTES da página pintar na tela.
+      // Sem isso, a página sempre abriria no tema claro por uma fração
+      // de segundo antes do React aplicar o tema salvo/do sistema - um
+      // "flash" visual incômodo, especialmente perceptível no escuro.
+      (function () {
+        try {
+          var stored = localStorage.getItem("reservatech_theme");
+          var theme =
+            stored === "light" || stored === "dark"
+              ? stored
+              : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          // Se localStorage ou matchMedia falharem, a página simplesmente
+          // abre no tema claro (padrão) e o React ajusta em seguida.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -201,3 +201,31 @@ e em `react-router` (um redirecionamento aberto, mitigável ao evitar
 redirecionar para URLs vindas diretamente do usuário sem validação).
 Migrar para as majors mais novas ficou registrado como melhoria futura
 em `TODO.md`.
+
+---
+
+## 9. Tema claro/escuro e acessibilidade via CSS centralizado
+
+**Decisão:** o suporte a tema claro/escuro foi implementado quase
+inteiramente em `frontend/src/styles.css`, usando variáveis CSS
+(`--color-*`) redefinidas em três lugares: valores padrão (claro) em
+`:root`, um bloco `@media (prefers-color-scheme: dark)` que segue o
+tema do sistema operacional, e um bloco `:root[data-theme="dark"]` que
+é aplicado quando o usuário escolhe manualmente um tema pelo botão
+(`ThemeToggle.tsx`), guardado em `localStorage` via `ThemeContext.tsx`.
+Um pequeno script embutido em `index.html` aplica o tema salvo antes da
+primeira renderização, evitando o "flash" de tela clara antes do React
+carregar.
+
+**Por quê:** como os componentes já usavam nomes de classe semânticos
+(`.btn`, `.card`, `.navbar` etc.) em vez de estilos inline, foi possível
+re-temizar o site inteiro trocando os valores de cor em um único
+arquivo, sem precisar editar cada página individualmente — a exceção
+foram ~7 arquivos pequenos (contexto, botão de alternância e 3 páginas)
+para inserir o `<ThemeToggle />` e o `ThemeProvider`.
+
+**Acessibilidade adicionada junto:** indicador de foco visível por
+teclado (`:focus-visible`, com fallback via `@supports`), suporte a
+`prefers-reduced-motion` (desliga transições/animações para quem
+configurou isso no sistema), classe utilitária `.sr-only`, e
+`aria-label`/`title` no botão de alternância de tema.

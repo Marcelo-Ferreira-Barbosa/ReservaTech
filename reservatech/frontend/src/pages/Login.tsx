@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { useAuth } from "../context/AuthContext";
 import { getErrorMessage } from "../services/api";
 
@@ -28,6 +29,7 @@ export function Login() {
 
   return (
     <div className="auth-page">
+      <ThemeToggle />
       <form className="auth-card" onSubmit={handleSubmit}>
         <h1>ReservaTech</h1>
         <p className="auth-subtitle">Entre com sua conta para continuar</p>
